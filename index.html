@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liber'Mind — Automatisation & IA pour PME, TPE et professionnels locaux</title>
+<meta name="description" content="Liber'Mind installe des automatisations IA sur-mesure pour les pharmacies, agents immobiliers, professions libérales, commerces et PME locales. Gagnez du temps sans embaucher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #08060f;
+  --bg2: #0d0b1a;
+  --bg3: #12082a;
+  --purple: #a855f7;
+  --purple-dark: #7c3aed;
+  --purple-light: #c084fc;
+  --purple-dim: rgba(168,85,247,0.12);
+  --white: #ffffff;
+  --muted: #8080a0;
+  --border: rgba(168,85,247,0.18);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 60px;
+  background: rgba(8,6,15,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--purple); }
+
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--purple-dark); color: var(--white);
+  padding: 10px 22px; border-radius: 8px; text-decoration: none;
+  font-size: 14px; font-weight: 600; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--purple); }
+
+/* ── SECTIONS ── */
+section { padding: 120px 60px; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* ── HERO ── */
+#hero {
+  padding-top: 160px; padding-bottom: 120px;
+  position: relative; overflow: hidden;
+}
+
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.hero-label {
+  display: inline-block;
+  background: var(--purple-dim); border: 1px solid var(--border);
+  color: var(--purple-light); font-size: 12px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 20px; margin-bottom: 28px;
+}
+
+.hero-title {
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 900; line-height: 1.08; letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+.hero-title .accent { color: var(--purple); }
+
+.hero-sub {
+  font-size: 18px; color: var(--muted); line-height: 1.7;
+  max-width: 440px; margin-bottom: 44px;
+}
+
+.hero-btns { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--purple-dark); color: white;
+  padding: 14px 32px; border-radius: 10px; text-decoration: none;
+  font-weight: 700; font-size: 16px; transition: all 0.2s;
+  box-shadow: 0 0 30px rgba(124,58,237,0.35);
+}
+.btn-primary:hover {
+  background: var(--purple);
+  box-shadow: 0 0 40px rgba(168,85,247,0.5);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  color: var(--purple-light); text-decoration: none;
+  font-weight: 600; font-size: 15px;
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 8px;
+  transition: gap 0.2s;
+}
+.btn-secondary:hover { gap: 12px; }
+
+/* Hero visual */
+.hero-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 480px;
+}
+
+.globe-container {
+  position: relative; width: 360px; height: 360px;
+}
+
+.globe-outer {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(168,85,247,0.25) 0%, rgba(124,58,237,0.1) 50%, transparent 70%);
+  border: 1px solid rgba(168,85,247,0.25);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.8; }
+}
+
+.globe-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(124,58,237,0.15);
+}
+.globe-ring:nth-child(2) { inset: -30px; }
+.globe-ring:nth-child(3) { inset: -60px; }
+.globe-ring:nth-child(4) { inset: -100px; }
+
+.globe-lines {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  opacity: 0.4;
+}
+
+.swirl-core {
+  position: absolute; inset: 40px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #a855f7 0%, #7c3aed 40%, #3b0764 70%, #08060f 100%);
+  box-shadow: 0 0 80px rgba(168,85,247,0.5), inset 0 0 60px rgba(192,132,252,0.2);
+}
+
+.swirl-line {
+  position: absolute; inset: 40px; border-radius: 50%;
+  overflow: hidden;
+}
+
+.floating-dot {
+  position: absolute; border-radius: 50%;
+  background: var(--purple-light);
+  animation: float 3s ease-in-out infinite;
+}
+.floating-dot:nth-child(1) { width: 8px; height: 8px; top: 60px; right: 80px; animation-delay: 0s; }
+.floating-dot:nth-child(2) { width: 5px; height: 5px; bottom: 80px; right: 50px; animation-delay: 0.8s; }
+.floating-dot:nth-child(3) { width: 6px; height: 6px; top: 100px; left: 50px; animation-delay: 1.5s; }
+.floating-dot:nth-child(4) { width: 4px; height: 4px; bottom: 100px; left: 80px; animation-delay: 2.2s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(-12px); opacity: 1; }
+}
+
+/* Background glow blobs */
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(80px);
+  pointer-events: none; z-index: 0;
+}
+.blob-1 { width: 500px; height: 500px; background: rgba(109,40,217,0.12); top: -100px; right: -100px; }
+.blob-2 { width: 400px; height: 400px; background: rgba(124,58,237,0.08); bottom: 0; left: -100px; }
+
+/* Stats row */
+.hero-stats {
+  display: flex; gap: 48px; margin-top: 56px; flex-wrap: wrap;
+}
+.stat-item {}
+.stat-num { font-size: 32px; font-weight: 900; color: var(--purple); letter-spacing: -1px; }
+.stat-label { font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+/* ── SECTION HEADERS ── */
+.section-tag {
+  display: inline-block;
+  color: var(--purple); font-size: 12px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900; letter-spacing: -1.5px; line-height: 1.1;
+  margin-bottom: 16px;
+}
+.section-title .accent { color: var(--purple); }
+
+.section-sub {
+  font-size: 18px; color: var(--muted); max-width: 500px;
+  line-height: 1.7; margin-bottom: 60px;
+}
+
+/* ── SERVICES ── */
+#services { background: var(--bg2); }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+
+.service-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(168,85,247,0.4);
+  box-shadow: 0 20px 60px rgba(109,40,217,0.2);
+}
+
+.service-img {
+  width: 100%; aspect-ratio: 3/2; overflow: hidden;
+  position: relative;
+  background: #08060f;
+}
+
+.service-img svg { width: 100%; height: 100%; }
+
+.service-body { padding: 28px; }
+
+.service-num {
+  font-size: 11px; color: var(--purple); font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px;
+}
+
+.service-title {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+  margin-bottom: 10px; line-height: 1.2;
+}
+
+.service-desc {
+  font-size: 15px; color: var(--muted); line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.service-tag {
+  display: inline-block;
+  background: var(--purple-dim); border: 1px solid var(--border);
+  color: var(--muted); font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px;
+}
+
+/* ── PROCESS ── */
+#process { background: var(--bg); }
+
+.process-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+  position: relative;
+}
+
+.process-grid::before {
+  content: '';
+  position: absolute; top: 60px; left: calc(33% - 20px); right: calc(33% - 20px);
+  height: 1px; background: linear-gradient(90deg, transparent, var(--purple-dark), var(--purple), var(--purple-dark), transparent);
+  opacity: 0.4;
+}
+
+.process-card {
+  text-align: center; padding: 40px 30px;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 20px;
+  position: relative;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.process-card:hover {
+  border-color: rgba(168,85,247,0.4);
+  box-shadow: 0 10px 40px rgba(109,40,217,0.15);
+}
+
+.process-logo {
+  width: 110px; height: 110px; margin: 0 auto 24px;
+}
+
+.process-logo canvas { width: 100%; height: 100%; }
+
+.process-num {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--purple-dark); color: white;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  padding: 4px 14px; border-radius: 20px;
+}
+
+.process-title {
+  font-size: 20px; font-weight: 800; letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+
+.process-desc {
+  font-size: 15px; color: var(--muted); line-height: 1.65;
+}
+
+/* ── WHY SECTION ── */
+#why { background: var(--bg2); }
+
+.why-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.why-list { display: flex; flex-direction: column; gap: 28px; margin-top: 48px; }
+
+.why-item { display: flex; gap: 20px; align-items: flex-start; }
+
+.why-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--purple-dim); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.why-text h4 { font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+.why-text p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* Why visual */
+.why-visual {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 24px;
+  padding: 40px;
+  position: relative; overflow: hidden;
+}
+
+.metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.metric-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px 20px; text-align: center;
+}
+
+.metric-value {
+  font-size: 36px; font-weight: 900; color: var(--purple); letter-spacing: -1px;
+}
+.metric-unit { font-size: 18px; color: var(--purple-light); }
+.metric-label { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 500; }
+
+/* ── CONTACT ── */
+#contact { background: var(--bg); }
+
+.contact-inner {
+  background: linear-gradient(135deg, var(--bg3) 0%, rgba(124,58,237,0.08) 100%);
+  border: 1px solid var(--border); border-radius: 28px;
+  padding: 80px; text-align: center;
+  position: relative; overflow: hidden;
+  max-width: 800px; margin: 0 auto;
+}
+
+.contact-inner::before {
+  content: '';
+  position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-inner .section-title { margin-bottom: 12px; }
+.contact-inner p {
+  font-size: 18px; color: var(--muted); margin-bottom: 44px; line-height: 1.7;
+}
+
+.contact-email {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--purple-dim); border: 1px solid rgba(168,85,247,0.3);
+  color: var(--purple-light); font-size: 18px; font-weight: 600;
+  padding: 16px 32px; border-radius: 12px; text-decoration: none;
+  margin-bottom: 32px; transition: all 0.2s;
+}
+.contact-email:hover {
+  background: rgba(168,85,247,0.2);
+  box-shadow: 0 0 30px rgba(168,85,247,0.2);
+}
+
+.contact-cta { display: block; margin-top: 36px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 40px 60px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: gap;
+}
+
+.footer-logo { font-size: 18px; font-weight: 800; }
+.footer-logo span { color: var(--purple); }
+
+.footer-links { display: flex; gap: 32px; list-style: none; }
+.footer-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); }
+
+.footer-copy { font-size: 13px; color: var(--muted); }
+
+/* ── DIVIDER ── */
+.divider {
+  width: 60px; height: 3px; background: var(--purple-dark);
+  border-radius: 2px; margin-bottom: 24px;
+}
+
+/* ── POUR QUI ── */
+#pourqui { background: var(--bg); }
+
+.pourqui-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  margin-top: 0;
+}
+
+.pourqui-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 22px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.pourqui-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168,85,247,0.4);
+  box-shadow: 0 12px 40px rgba(109,40,217,0.15);
+}
+
+.pourqui-emoji {
+  font-size: 28px; line-height: 1;
+}
+
+.pourqui-label {
+  font-size: 15px; font-weight: 700; color: var(--white); line-height: 1.3;
+}
+
+/* ── OFFRE TARIFAIRE ── */
+#offre { background: var(--bg); }
+
+.offre-subtitle {
+  font-size: 16px; color: var(--muted); margin-top: 8px; margin-bottom: 52px;
+  line-height: 1.6;
+}
+
+.offre-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  align-items: stretch;
+}
+
+.offre-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  display: flex; flex-direction: column; gap: 0;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.offre-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(168,85,247,0.4);
+  box-shadow: 0 20px 60px rgba(109,40,217,0.2);
+}
+
+.offre-card.popular {
+  border-color: rgba(168,85,247,0.5);
+  background: linear-gradient(140deg, #12082a 0%, #1a0c3a 100%);
+}
+
+.offre-badge {
+  display: inline-block;
+  background: var(--purple-dark); color: white;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px;
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.offre-icon { font-size: 28px; margin-bottom: 16px; }
+
+.offre-name {
+  font-size: 13px; font-weight: 700; color: var(--purple); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+
+.offre-product {
+  font-size: 20px; font-weight: 800; color: var(--white); letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.offre-price {
+  font-size: 36px; font-weight: 900; color: var(--purple); letter-spacing: -1px;
+  line-height: 1;
+}
+
+.offre-price span {
+  font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: 0;
+}
+
+.offre-cadence {
+  font-size: 13px; color: var(--muted); margin-bottom: 28px; margin-top: 4px;
+}
+
+.offre-divider {
+  width: 40px; height: 2px; background: var(--border); border-radius: 1px;
+  margin-bottom: 24px;
+}
+
+.offre-features {
+  list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1;
+}
+
+.offre-features li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--muted); line-height: 1.4;
+}
+
+.offre-features li::before {
+  content: '✓';
+  color: var(--purple); font-weight: 700; flex-shrink: 0; margin-top: 1px;
+}
+
+.offre-tva {
+  text-align: center;
+  font-size: 12px; color: var(--muted);
+  margin-top: 32px;
+  line-height: 1.6;
+}
+
+/* ── FOOTER LEGAL ── */
+.footer-legal {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 24px;
+  font-size: 12px; color: var(--muted);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.footer-legal a { color: var(--muted); text-decoration: none; }
+.footer-legal a:hover { color: var(--white); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  section { padding: 80px 24px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+  .hero-visual { height: 300px; order: -1; }
+  .globe-container { width: 260px; height: 260px; }
+  .swirl-core { inset: 30px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .pourqui-grid { grid-template-columns: repeat(2, 1fr); }
+  .offre-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .process-grid::before { display: none; }
+  .why-grid { grid-template-columns: 1fr; }
+  .contact-inner { padding: 48px 28px; }
+  footer { flex-direction: column; gap: 20px; text-align: center; }
+}
+
+@media (max-width: 500px) {
+  .pourqui-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a class="nav-logo" href="#hero">Liber'<span>Mind</span></a>
+  <ul class="nav-links">
+    <li><a href="#pourqui">Pour qui ?</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href='/artisans'>Artisans</a></li>
+    <li><a href="#offre">Offre</a></li>
+    <li><a href="#why">Pourquoi nous</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Appel découverte →</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-label">Automatisation &amp; IA pour PME, TPE et professionnels locaux</div>
+        <h1 class="hero-title">
+          Libérez votre temps.<br><span class="accent">L'IA s'occupe</span><br>du reste.
+        </h1>
+        <p class="hero-sub">
+          Liber'Mind installe des automatisations IA sur-mesure pour les pharmacies, agents immobiliers, professions libérales, commerces de proximité et PME locales qui veulent gagner du temps sans embaucher.
+        </p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Réserver un appel gratuit</a>
+          <a href="#services" class="btn-secondary">Voir les services →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">10×</div>
+            <div class="stat-label">Plus rapide qu'à la main</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Automatisé</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Effort supplémentaire</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Globe/Orb visual -->
+      <div class="hero-visual">
+        <div class="globe-container">
+          <div class="globe-outer"></div>
+          <div class="globe-ring"></div>
+          <div class="globe-ring"></div>
+          <div class="globe-ring"></div>
+          <div class="swirl-core"></div>
+          <!-- SVG lines on globe -->
+          <svg style="position:absolute;inset:40px;border-radius:50%;overflow:hidden;" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="140" cy="140" rx="80" ry="130" stroke="rgba(192,132,252,0.25)" stroke-width="1"/>
+            <ellipse cx="140" cy="140" rx="130" ry="60" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>
+            <ellipse cx="140" cy="140" rx="130" ry="100" stroke="rgba(168,85,247,0.15)" stroke-width="1"/>
+            <line x1="10" y1="140" x2="270" y2="140" stroke="rgba(168,85,247,0.15)" stroke-width="1"/>
+            <line x1="140" y1="10" x2="140" y2="270" stroke="rgba(168,85,247,0.12)" stroke-width="1"/>
+          </svg>
+          <div class="floating-dot"></div>
+          <div class="floating-dot"></div>
+          <div class="floating-dot"></div>
+          <div class="floating-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── POUR QUI ── -->
+<section id="pourqui">
+  <div class="container">
+    <div class="section-tag">Pour qui ?</div>
+    <h2 class="section-title">Liber'Mind est pour vous<br>si vous êtes<span class="accent">...</span></h2>
+
+    <div class="pourqui-grid">
+      <div class="pourqui-card">
+        <div class="pourqui-emoji">🔧</div>
+        <div class="pourqui-label">Artisan du bâtiment (plombier, électricien, paysagiste, menuisier...)</div>
+      </div>
+      <div class="pourqui-card">
+        <div class="pourqui-emoji">💼</div>
+        <div class="pourqui-label">TPE ou PME jusqu'à 20 salariés</div>
+      </div>
+      <div class="pourqui-card">
+        <div class="pourqui-emoji">🛍️</div>
+        <div class="pourqui-label">Commerce de proximité (opticien, boulanger, fleuriste, esthéticienne...)</div>
+      </div>
+      <div class="pourqui-card">
+        <div class="pourqui-emoji">⚖️</div>
+        <div class="pourqui-label">Profession libérale (notaire, avocat, comptable, expert)</div>
+      </div>
+      <div class="pourqui-card">
+        <div class="pourqui-emoji">💊</div>
+        <div class="pourqui-label">Pharmacie ou professionnel de santé</div>
+      </div>
+      <div class="pourqui-card">
+        <div class="pourqui-emoji">🏠</div>
+        <div class="pourqui-label">Agent immobilier indépendant</div>
+      </div>
+      <div class="pourqui-card">
+        <div class="pourqui-emoji">🍽️</div>
+        <div class="pourqui-label">Restaurateur, traiteur, hôtelier</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="container">
+    <div class="section-tag">Nos services</div>
+    <h2 class="section-title">Ce qu'on <span class="accent">automatise</span><br>pour vous</h2>
+    <p class="section-sub">Des solutions clé en main, construites avec Make.com et l'IA, adaptées à votre activité.</p>
+
+    <div class="services-grid">
+
+      <!-- Service 1 -->
+      <div class="service-card">
+        <div class="service-img">
+          <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="eg1" cx="63%" cy="50%" r="40%">
+                <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#08060f" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="eglow">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="600" height="400" fill="#08060f"/>
+            <ellipse cx="380" cy="200" rx="200" ry="160" fill="url(#eg1)"/>
+            <!-- Grid -->
+            <g opacity="0.06" stroke="#6040a0" stroke-width="0.5">
+              <line x1="60" y1="0" x2="60" y2="400"/><line x1="120" y1="0" x2="120" y2="400"/>
+              <line x1="180" y1="0" x2="180" y2="400"/><line x1="240" y1="0" x2="240" y2="400"/>
+              <line x1="300" y1="0" x2="300" y2="400"/><line x1="360" y1="0" x2="360" y2="400"/>
+              <line x1="420" y1="0" x2="420" y2="400"/><line x1="480" y1="0" x2="480" y2="400"/>
+              <line x1="540" y1="0" x2="540" y2="400"/>
+              <line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="120" x2="600" y2="120"/>
+              <line x1="0" y1="180" x2="600" y2="180"/><line x1="0" y1="240" x2="600" y2="240"/>
+              <line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="360" x2="600" y2="360"/>
+            </g>
+            <!-- Pulse rings -->
+            <circle cx="380" cy="200" r="90" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.15"/>
+            <circle cx="380" cy="200" r="110" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.1"/>
+            <circle cx="380" cy="200" r="130" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.07"/>
+            <!-- Connection lines -->
+            <line x1="100" y1="100" x2="295" y2="200" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
+            <line x1="140" y1="160" x2="295" y2="200" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
+            <line x1="90" y1="225" x2="295" y2="200" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
+            <line x1="160" y1="260" x2="295" y2="200" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
+            <!-- Nodes left -->
+            <circle cx="100" cy="100" r="6" fill="#a855f7" filter="url(#eglow)" opacity="0.9"/>
+            <circle cx="140" cy="160" r="5" fill="#a855f7" filter="url(#eglow)" opacity="0.9"/>
+            <circle cx="90" cy="225" r="6" fill="#a855f7" filter="url(#eglow)" opacity="0.9"/>
+            <circle cx="160" cy="260" r="5" fill="#a855f7" filter="url(#eglow)" opacity="0.9"/>
+            <!-- Envelope body -->
+            <rect x="295" y="145" width="170" height="110" rx="4" fill="#12082a" stroke="#a855f7" stroke-width="2" opacity="0.9"/>
+            <!-- Flap -->
+            <polygon points="295,145 380,195 465,145" fill="#1e0c3c" stroke="#8b5cf6" stroke-width="1.5" opacity="0.9"/>
+            <!-- Lines in envelope -->
+            <rect x="335" y="220" width="90" height="5" rx="2.5" fill="#c084fc" opacity="0.3"/>
+            <rect x="345" y="232" width="70" height="5" rx="2.5" fill="#c084fc" opacity="0.22"/>
+            <rect x="355" y="244" width="50" height="5" rx="2.5" fill="#c084fc" opacity="0.15"/>
+            <!-- Dots -->
+            <circle cx="50" cy="60" r="2" fill="#a855f7" opacity="0.4"/>
+            <circle cx="520" cy="50" r="1.5" fill="#a855f7" opacity="0.4"/>
+            <circle cx="550" cy="90" r="2" fill="#a855f7" opacity="0.4"/>
+            <circle cx="480" cy="330" r="1.5" fill="#a855f7" opacity="0.4"/>
+            <circle cx="200" cy="350" r="2" fill="#a855f7" opacity="0.4"/>
+            <circle cx="75" cy="320" r="1.5" fill="#a855f7" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="service-body">
+          <div class="service-num">01 / Service</div>
+          <h3 class="service-title">Suivi &amp; relances<br>clients automatiques</h3>
+          <p class="service-desc">Plus aucun client, patient ou prospect oublié. Exemple : pour une pharmacie, suivi automatique des renouvellements d'ordonnance et sollicitation des bilans de médication. Pour un agent immobilier, relances post-visite et acheteurs silencieux.</p>
+          <span class="service-tag">make.com × openai</span>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card">
+        <div class="service-img">
+          <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="lg1" cx="63%" cy="0%" r="60%">
+                <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#08060f" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lg2" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="lglow">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="600" height="400" fill="#08060f"/>
+            <ellipse cx="390" cy="90" rx="110" ry="60" fill="url(#lg1)"/>
+            <g opacity="0.06" stroke="#6040a0" stroke-width="0.5">
+              <line x1="60" y1="0" x2="60" y2="400"/><line x1="120" y1="0" x2="120" y2="400"/>
+              <line x1="180" y1="0" x2="180" y2="400"/><line x1="240" y1="0" x2="240" y2="400"/>
+              <line x1="300" y1="0" x2="300" y2="400"/><line x1="360" y1="0" x2="360" y2="400"/>
+              <line x1="420" y1="0" x2="420" y2="400"/><line x1="480" y1="0" x2="480" y2="400"/>
+              <line x1="540" y1="0" x2="540" y2="400"/>
+              <line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="120" x2="600" y2="120"/>
+              <line x1="0" y1="180" x2="600" y2="180"/><line x1="0" y1="240" x2="600" y2="240"/>
+              <line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="360" x2="600" y2="360"/>
+            </g>
+            <!-- Funnel layers -->
+            <polygon points="310,70 470,70 450,110 330,110" fill="#2d0a5e" stroke="#a855f7" stroke-width="1.2" opacity="0.85"/>
+            <polygon points="330,114 450,114 435,152 345,152" fill="#3b0f70" stroke="#8b5cf6" stroke-width="1" opacity="0.8"/>
+            <polygon points="345,156 435,156 423,194 357,194" fill="#4c1480" stroke="#7c3aed" stroke-width="1" opacity="0.75"/>
+            <polygon points="357,198 423,198 415,236 365,236" fill="#5b1a8e" stroke="#6d28d9" stroke-width="1" opacity="0.7"/>
+            <polygon points="365,240 415,240 405,278 375,278" fill="#6d22a0" stroke="#7c3aed" stroke-width="1" opacity="0.65"/>
+            <!-- Funnel sides -->
+            <line x1="310" y1="70" x2="375" y2="278" stroke="#a855f7" stroke-width="1.5" opacity="0.6"/>
+            <line x1="470" y1="70" x2="405" y2="278" stroke="#a855f7" stroke-width="1.5" opacity="0.6"/>
+            <!-- Output node -->
+            <ellipse cx="390" cy="295" rx="40" ry="15" fill="url(#lg2)"/>
+            <circle cx="390" cy="295" r="10" fill="#c084fc" filter="url(#lglow)" opacity="0.9"/>
+            <circle cx="390" cy="295" r="14" fill="none" stroke="#a855f7" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="390" cy="295" r="20" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
+            <!-- Leads coming in -->
+            <circle cx="350" cy="50" r="5" fill="#a855f7" filter="url(#lglow)" opacity="0.8"/>
+            <circle cx="365" cy="40" r="4" fill="#a855f7" filter="url(#lglow)" opacity="0.7"/>
+            <circle cx="380" cy="55" r="6" fill="#a855f7" filter="url(#lglow)" opacity="0.9"/>
+            <circle cx="400" cy="38" r="4" fill="#a855f7" filter="url(#lglow)" opacity="0.7"/>
+            <circle cx="415" cy="52" r="5" fill="#a855f7" filter="url(#lglow)" opacity="0.8"/>
+            <circle cx="430" cy="42" r="3" fill="#a855f7" filter="url(#lglow)" opacity="0.6"/>
+            <circle cx="455" cy="56" r="4" fill="#a855f7" filter="url(#lglow)" opacity="0.7"/>
+            <!-- Labels -->
+            <rect x="195" y="84" width="108" height="20" rx="2" fill="#12082a" stroke="#7c3aed" stroke-width="0.8" opacity="0.8"/>
+            <text x="200" y="98" font-family="monospace" font-size="9" fill="#a855f7" opacity="0.8" letter-spacing="1">LEAD ENTRANT</text>
+            <line x1="260" y1="94" x2="308" y2="90" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+            <rect x="190" y="164" width="112" height="20" rx="2" fill="#12082a" stroke="#7c3aed" stroke-width="0.8" opacity="0.8"/>
+            <text x="195" y="178" font-family="monospace" font-size="9" fill="#a855f7" opacity="0.8" letter-spacing="1">QUALIFICATION</text>
+            <line x1="258" y1="174" x2="330" y2="173" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+            <rect x="192" y="244" width="110" height="20" rx="2" fill="#12082a" stroke="#7c3aed" stroke-width="0.8" opacity="0.8"/>
+            <text x="197" y="258" font-family="monospace" font-size="9" fill="#a855f7" opacity="0.8" letter-spacing="1">CONVERSION</text>
+            <line x1="258" y1="254" x2="350" y2="254" stroke="#7c3aed" stroke-width="1" opacity="0.5"/>
+            <!-- Dots -->
+            <circle cx="50" cy="60" r="2" fill="#a855f7" opacity="0.4"/>
+            <circle cx="500" cy="50" r="1.5" fill="#a855f7" opacity="0.4"/>
+            <circle cx="540" cy="140" r="2" fill="#a855f7" opacity="0.4"/>
+            <circle cx="475" cy="340" r="1.5" fill="#a855f7" opacity="0.4"/>
+            <circle cx="75" cy="325" r="2" fill="#a855f7" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="service-body">
+          <div class="service-num">02 / Service</div>
+          <h3 class="service-title">Gestion administrative<br>automatisée</h3>
+          <p class="service-desc">Tri des emails, suivi des paiements, alertes stock, relances impayés. Votre admin gérée sans y consacrer du temps. Exemple : pour une pharmacie, relance automatique des tiers payants impayés et alertes de stock bas.</p>
+          <span class="service-tag">make.com × sheets</span>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div class="service-img">
+          <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="ig1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#08060f" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="ig2" cx="65%" cy="50%" r="40%">
+                <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#08060f" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="iglow">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="600" height="400" fill="#08060f"/>
+            <ellipse cx="390" cy="200" rx="170" ry="140" fill="url(#ig2)"/>
+            <g opacity="0.06" stroke="#6040a0" stroke-width="0.5">
+              <line x1="60" y1="0" x2="60" y2="400"/><line x1="120" y1="0" x2="120" y2="400"/>
+              <line x1="180" y1="0" x2="180" y2="400"/><line x1="240" y1="0" x2="240" y2="400"/>
+              <line x1="300" y1="0" x2="300" y2="400"/><line x1="360" y1="0" x2="360" y2="400"/>
+              <line x1="420" y1="0" x2="420" y2="400"/><line x1="480" y1="0" x2="480" y2="400"/>
+              <line x1="540" y1="0" x2="540" y2="400"/>
+              <line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="120" x2="600" y2="120"/>
+              <line x1="0" y1="180" x2="600" y2="180"/><line x1="0" y1="240" x2="600" y2="240"/>
+              <line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="360" x2="600" y2="360"/>
+            </g>
+            <!-- Neural connections L1-L2 -->
+            <g stroke="#7c3aed" stroke-width="0.8" opacity="0.35">
+              <line x1="280" y1="120" x2="350" y2="100"/><line x1="280" y1="120" x2="350" y2="150"/>
+              <line x1="280" y1="120" x2="350" y2="210"/><line x1="280" y1="180" x2="350" y2="100"/>
+              <line x1="280" y1="180" x2="350" y2="150"/><line x1="280" y1="180" x2="350" y2="210"/>
+              <line x1="280" y1="180" x2="350" y2="265"/><line x1="280" y1="240" x2="350" y2="150"/>
+              <line x1="280" y1="240" x2="350" y2="210"/><line x1="280" y1="240" x2="350" y2="265"/>
+            </g>
+            <!-- Neural connections L2-L3 -->
+            <g stroke="#8b5cf6" stroke-width="0.8" opacity="0.35">
+              <line x1="350" y1="100" x2="420" y2="130"/><line x1="350" y1="100" x2="420" y2="200"/>
+              <line x1="350" y1="150" x2="420" y2="130"/><line x1="350" y1="150" x2="420" y2="200"/>
+              <line x1="350" y1="210" x2="420" y2="200"/><line x1="350" y1="210" x2="420" y2="265"/>
+              <line x1="350" y1="265" x2="420" y2="200"/><line x1="350" y1="265" x2="420" y2="265"/>
+            </g>
+            <!-- Neural connections L3-output -->
+            <g stroke="#a855f7" stroke-width="1" opacity="0.5">
+              <line x1="420" y1="130" x2="495" y2="200"/>
+              <line x1="420" y1="200" x2="495" y2="200"/>
+              <line x1="420" y1="265" x2="495" y2="200"/>
+            </g>
+            <!-- L1 nodes -->
+            <g filter="url(#iglow)">
+              <circle cx="280" cy="120" r="7" fill="#a855f7" opacity="0.9"/>
+              <circle cx="280" cy="120" r="11" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.4"/>
+              <circle cx="280" cy="180" r="7" fill="#a855f7" opacity="0.9"/>
+              <circle cx="280" cy="180" r="11" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.4"/>
+              <circle cx="280" cy="240" r="7" fill="#a855f7" opacity="0.9"/>
+              <circle cx="280" cy="240" r="11" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.4"/>
+            </g>
+            <!-- L2 nodes -->
+            <g filter="url(#iglow)">
+              <circle cx="350" cy="100" r="6" fill="#9333ea" opacity="0.9"/>
+              <circle cx="350" cy="150" r="6" fill="#9333ea" opacity="0.9"/>
+              <circle cx="350" cy="210" r="6" fill="#9333ea" opacity="0.9"/>
+              <circle cx="350" cy="265" r="6" fill="#9333ea" opacity="0.9"/>
+            </g>
+            <!-- L3 nodes -->
+            <g filter="url(#iglow)">
+              <circle cx="420" cy="130" r="7" fill="#a855f7" opacity="0.9"/>
+              <circle cx="420" cy="130" r="11" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.4"/>
+              <circle cx="420" cy="200" r="7" fill="#a855f7" opacity="0.9"/>
+              <circle cx="420" cy="200" r="11" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.4"/>
+              <circle cx="420" cy="265" r="7" fill="#a855f7" opacity="0.9"/>
+              <circle cx="420" cy="265" r="11" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.4"/>
+            </g>
+            <!-- Output node glow -->
+            <ellipse cx="495" cy="200" rx="60" ry="50" fill="url(#ig1)"/>
+            <circle cx="495" cy="200" r="25" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.2"/>
+            <circle cx="495" cy="200" r="35" fill="none" stroke="#7c3aed" stroke-width="0.8" opacity="0.15"/>
+            <circle cx="495" cy="200" r="11" fill="#c084fc" filter="url(#iglow)" opacity="0.95"/>
+            <circle cx="495" cy="200" r="15" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.5"/>
+            <!-- Data particles -->
+            <circle cx="314" cy="109" r="3" fill="#e9d5ff" opacity="0.9" filter="url(#iglow)"/>
+            <circle cx="385" cy="125" r="3" fill="#e9d5ff" opacity="0.9" filter="url(#iglow)"/>
+            <circle cx="317" cy="222" r="3" fill="#e9d5ff" opacity="0.9" filter="url(#iglow)"/>
+            <circle cx="456" cy="190" r="4" fill="#e9d5ff" opacity="0.9" filter="url(#iglow)"/>
+            <circle cx="387" cy="240" r="3" fill="#e9d5ff" opacity="0.9" filter="url(#iglow)"/>
+            <!-- Dots -->
+            <circle cx="50" cy="60" r="2" fill="#a855f7" opacity="0.4"/>
+            <circle cx="225" cy="40" r="1.5" fill="#a855f7" opacity="0.4"/>
+            <circle cx="240" cy="75" r="2" fill="#a855f7" opacity="0.4"/>
+            <circle cx="550" cy="100" r="1.5" fill="#a855f7" opacity="0.4"/>
+            <circle cx="565" cy="290" r="2" fill="#a855f7" opacity="0.4"/>
+            <circle cx="200" cy="360" r="1.5" fill="#a855f7" opacity="0.4"/>
+            <circle cx="75" cy="330" r="2" fill="#a855f7" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="service-body">
+          <div class="service-num">03 / Service</div>
+          <h3 class="service-title">Assistant IA intégré<br>à votre activité</h3>
+          <p class="service-desc">Réponses automatiques aux questions courantes, tri intelligent des demandes entrantes, recommandations sur-mesure. Votre équipe n'a plus à s'arrêter sur chaque mail.</p>
+          <span class="service-tag">openai × make.com</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process">
+  <div class="container">
+    <div class="section-tag">Comment ça marche</div>
+    <h2 class="section-title">Un process <span class="accent">simple</span>,<br>un résultat concret</h2>
+    <p class="section-sub">De l'appel découverte au système live, on vous accompagne à chaque étape.</p>
+
+    <div class="process-grid">
+
+      <!-- Step 1 -->
+      <div class="process-card">
+        <span class="process-num">ÉTAPE 01</span>
+        <div class="process-logo">
+          <canvas id="logo1" width="110" height="110"></canvas>
+        </div>
+        <h3 class="process-title">Appel découverte</h3>
+        <p class="process-desc">On identifie ensemble vos tâches chronophages et les opportunités d'automatisation dans votre activité.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="process-card">
+        <span class="process-num">ÉTAPE 02</span>
+        <div class="process-logo">
+          <canvas id="logo2" width="110" height="110"></canvas>
+        </div>
+        <h3 class="process-title">Automatisation</h3>
+        <p class="process-desc">On construit et configure vos scénarios Make.com sur mesure, testés et validés avant livraison.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="process-card">
+        <span class="process-num">ÉTAPE 03</span>
+        <div class="process-logo">
+          <canvas id="logo3" width="110" height="110"></canvas>
+        </div>
+        <h3 class="process-title">Gain de temps</h3>
+        <p class="process-desc">Vos automatisations tournent 24h/24. Vous reprenez le contrôle de votre temps et de votre énergie.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY ── -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <div class="section-tag">Pourquoi Liber'Mind</div>
+        <h2 class="section-title">Pas une agence.<br><span class="accent">Une partenaire</span><br>qui livre.</h2>
+        <div class="divider"></div>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-icon">⚡</div>
+            <div class="why-text">
+              <h4>Livraison rapide</h4>
+              <p>Vos automatisations sont prêtes en 5 à 10 jours, pas en plusieurs mois.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">🎯</div>
+            <div class="why-text">
+              <h4>Sur mesure, pas du générique</h4>
+              <p>Chaque solution est construite pour votre activité spécifique, pas copiée-collée.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">🔒</div>
+            <div class="why-text">
+              <h4>Transparent et sans surprise</h4>
+              <p>Un prix fixe, un scope clair, une communication directe à chaque étape.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">🛠</div>
+            <div class="why-text">
+              <h4>Support inclus</h4>
+              <p>Après livraison, on reste disponibles pour ajuster et faire évoluer vos automatisations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">80<span class="metric-unit">%</span></div>
+            <div class="metric-label">de temps économisé sur les tâches répétitives</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">5<span class="metric-unit">j</span></div>
+            <div class="metric-label">délai moyen de livraison d'une automatisation</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">0<span class="metric-unit">€</span></div>
+            <div class="metric-label">l'appel découverte est toujours gratuit</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">24<span class="metric-unit">/7</span></div>
+            <div class="metric-label">vos automatisations tournent sans vous</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OFFRE ── -->
+<section id="offre">
+  <div class="container">
+    <div class="section-tag">Notre offre</div>
+    <h2 class="section-title">Transparent, <span class="accent">sans surprise</span></h2>
+    <p class="offre-subtitle">Audit gratuit. Tarifs clairs. Désengagement à 30 jours après les 6 premiers mois.</p>
+
+    <div class="offre-grid">
+
+      <!-- Carte 1 : Essentiel -->
+      <div class="offre-card">
+        <div class="offre-icon">✉️</div>
+        <div class="offre-name">Essentiel</div>
+        <div class="offre-product">La relance de devis</div>
+        <div class="offre-price">89&nbsp;<span>€ / mois</span></div>
+        <div class="offre-cadence">+ 390 € d'installation · sans engagement</div>
+        <div class="offre-divider"></div>
+        <ul class="offre-features">
+          <li>Relance automatique de vos devis sans réponse</li>
+          <li>Installation et configuration pour vous</li>
+          <li>Hébergement, maintenance et support inclus</li>
+          <li>Sans engagement</li>
+        </ul>
+        <div style="margin-top:20px;font-size:13px;color:var(--purple-light);font-weight:600;">👉 Rentabilisé dès le 1er chantier récupéré</div>
+      </div>
+
+      <!-- Carte 2 : Pack Artisan (populaire) -->
+      <div class="offre-card popular">
+        <span class="offre-badge">⭐ Le plus populaire</span>
+        <div class="offre-icon">🔧</div>
+        <div class="offre-name">Pack Artisan</div>
+        <div class="offre-product">Le pack complet</div>
+        <div class="offre-price">149&nbsp;<span>€ / mois</span></div>
+        <div class="offre-cadence">+ 890 € d'installation · engagement 3 mois</div>
+        <div class="offre-divider"></div>
+        <ul class="offre-features">
+          <li>Relance de devis automatique</li>
+          <li>Rattrapage des appels manqués</li>
+          <li>Prise de rendez-vous en ligne</li>
+          <li>Hébergement, maintenance et suivi mensuel</li>
+        </ul>
+        <div style="margin-top:20px;font-size:13px;color:var(--purple-light);font-weight:600;">👉 Récupérez du temps ET des clients</div>
+      </div>
+
+      <!-- Carte 3 : Sur-mesure -->
+      <div class="offre-card">
+        <div class="offre-icon">🚀</div>
+        <div class="offre-name">Sur-mesure</div>
+        <div class="offre-product">Liber'Mind complet</div>
+        <div class="offre-price">290&nbsp;<span>€ / mois</span></div>
+        <div class="offre-cadence">+ 1&nbsp;490 € d'installation · engagement 6 mois</div>
+        <div class="offre-divider"></div>
+        <ul class="offre-features">
+          <li>5+ automatisations adaptées à votre activité</li>
+          <li>Factures, relances clients, avis Google…</li>
+          <li>Formation + audits trimestriels</li>
+          <li>Accompagnement renforcé</li>
+        </ul>
+        <div style="margin-top:20px;font-size:13px;color:var(--purple-light);font-weight:600;">👉 Pour tout automatiser et aller plus loin</div>
+      </div>
+
+    </div>
+
+    <p class="offre-tva">Liber'Mind est en franchise de TVA — pas de TVA à ajouter aux prix affichés (art. 293 B du CGI).</p>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-tag">Contact</div>
+      <h2 class="section-title">Prêt·e à <span class="accent">gagner du temps</span> ?</h2>
+      <p>Réservez un appel découverte de 30 min — gratuit, sans engagement. On analyse ensemble ce qu'on peut automatiser dans votre activité.</p>
+      <a href="mailto:contact@libermind.fr" class="contact-email">
+        ✉ contact@libermind.fr
+      </a>
+      <br>
+      <a href="mailto:contact@libermind.fr" class="btn-primary contact-cta" style="display:inline-block;">
+        Réserver mon appel gratuit →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Liber'<span>Mind</span></div>
+  <ul class="footer-links">
+    <li><a href="#pourqui">Pour qui ?</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href='/artisans'>Artisans</a></li>
+    <li><a href="#offre">Offre</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="mailto:contact@libermind.fr">contact@libermind.fr</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Liber'Mind — libermind.fr · <a href='/mentions-legales' style='color:var(--muted);text-decoration:none;'>Mentions légales</a></div>
+  <div class="footer-legal">
+    <strong style="color:var(--white);">Liber'Mind — Sophie Rulleau</strong><br>
+    55 rue du Breil, 44680 Chaumes-en-Retz<br>
+    SIRET : 482 902 657 00030 — Auto-entrepreneur · TVA non applicable (art. 293 B du CGI)<br>
+    <a href="mailto:contact@libermind.fr">contact@libermind.fr</a> — 06 52 30 67 27
+  </div>
+</footer>
+
+<script>
+// ── PROCESS LOGOS (Canvas) ──
+
+function drawGlowC(ctx, cx, cy, r, color) {
+  const g = ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+  g.addColorStop(0, color);
+  g.addColorStop(1, 'rgba(8,6,15,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+}
+
+// Logo 1: Appel découverte — bulles de conversation
+(function(){
+  const c = document.getElementById('logo1');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  const S=110, cx=55, cy=55;
+  ctx.fillStyle='#08060f'; ctx.fillRect(0,0,S,S);
+  drawGlowC(ctx,cx,cy,50,'rgba(109,40,217,0.3)');
+  // Bubble 1
+  ctx.fillStyle='#1a0a3a'; ctx.strokeStyle='rgba(168,85,247,0.9)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.roundRect(10,22,46,30,5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#1a0a3a';
+  ctx.beginPath(); ctx.moveTo(20,52); ctx.lineTo(14,62); ctx.lineTo(30,52); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='rgba(168,85,247,0.9)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(20,52); ctx.lineTo(14,62); ctx.lineTo(30,52); ctx.stroke();
+  [[16,32,20],[16,39,14]].forEach(([x,y,w])=>{
+    ctx.fillStyle='rgba(168,85,247,0.4)'; ctx.beginPath(); ctx.roundRect(x,y,w,4,2); ctx.fill();
+  });
+  // Bubble 2
+  ctx.fillStyle='#2a0a5a'; ctx.strokeStyle='rgba(192,132,252,0.9)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.roundRect(54,40,46,30,5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#2a0a5a';
+  ctx.beginPath(); ctx.moveTo(90,40); ctx.lineTo(96,30); ctx.lineTo(80,40); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='rgba(192,132,252,0.9)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(90,40); ctx.lineTo(96,30); ctx.lineTo(80,40); ctx.stroke();
+  [[60,50,20],[60,57,14]].forEach(([x,y,w])=>{
+    ctx.fillStyle='rgba(192,132,252,0.4)'; ctx.beginPath(); ctx.roundRect(x,y,w,4,2); ctx.fill();
+  });
+  // Rings
+  ctx.strokeStyle='rgba(124,58,237,0.12)'; ctx.lineWidth=0.5;
+  [38,46,54].forEach(r=>{ ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); });
+})();
+
+// Logo 2: Automatisation — engrenages
+(function(){
+  const c = document.getElementById('logo2');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  const S=110, cx=55, cy=55;
+  ctx.fillStyle='#08060f'; ctx.fillRect(0,0,S,S);
+  drawGlowC(ctx,cx,cy,52,'rgba(109,40,217,0.3)');
+  function drawGear(gcx,gcy,outerR,innerR,teeth,fill,stroke){
+    const step=(Math.PI*2)/teeth;
+    ctx.fillStyle=fill; ctx.strokeStyle=stroke; ctx.lineWidth=1.2;
+    ctx.beginPath();
+    for(let i=0;i<teeth;i++){
+      const a1=i*step-step*0.35, a2=i*step+step*0.35, a3=i*step+step*0.5, a4=(i+1)*step-step*0.5;
+      ctx.lineTo(Math.cos(a1)*outerR+gcx, Math.sin(a1)*outerR+gcy);
+      ctx.lineTo(Math.cos(a2)*outerR+gcx, Math.sin(a2)*outerR+gcy);
+      ctx.lineTo(Math.cos(a3)*innerR+gcx, Math.sin(a3)*innerR+gcy);
+      ctx.lineTo(Math.cos(a4)*innerR+gcx, Math.sin(a4)*innerR+gcy);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#08060f';
+    ctx.beginPath(); ctx.arc(gcx,gcy,innerR*0.5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=stroke; ctx.lineWidth=0.8;
+    ctx.beginPath(); ctx.arc(gcx,gcy,innerR*0.5,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle=stroke; ctx.beginPath(); ctx.arc(gcx,gcy,2.5,0,Math.PI*2); ctx.fill();
+  }
+  drawGlowC(ctx,cx,cy,34,'rgba(124,58,237,0.3)');
+  drawGear(cx,cy,22,16,14,'#1e0c3c','rgba(168,85,247,0.9)');
+  drawGear(cx-28,cy-22,14,10,10,'#140830','rgba(124,58,237,0.8)');
+  drawGear(cx+28,cy-18,11,8,8,'#140830','rgba(192,132,252,0.8)');
+  drawGear(cx,cy+30,12,9,9,'#140830','rgba(124,58,237,0.7)');
+  drawGear(cx-25,cy+22,10,7,7,'#140830','rgba(168,85,247,0.6)');
+  ctx.strokeStyle='rgba(124,58,237,0.1)'; ctx.lineWidth=0.5;
+  [44,50].forEach(r=>{ ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); });
+  ctx.fillStyle='#a855f7'; ctx.font='bold 11px Arial'; ctx.textAlign='center';
+  ctx.fillText('⚡',cx,cy+4); ctx.textAlign='left';
+})();
+
+// Logo 3: Gain de temps — horloge
+(function(){
+  const c = document.getElementById('logo3');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  const S=110, cx=55, cy=55, r=38;
+  ctx.fillStyle='#08060f'; ctx.fillRect(0,0,S,S);
+  drawGlowC(ctx,cx,cy,52,'rgba(109,40,217,0.28)');
+  [44,48,52].forEach(r2=>{
+    ctx.strokeStyle='rgba(124,58,237,0.12)'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.arc(cx,cy,r2,0,Math.PI*2); ctx.stroke();
+  });
+  ctx.fillStyle='#0d0820'; ctx.strokeStyle='rgba(168,85,247,0.85)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle='rgba(124,58,237,0.3)'; ctx.lineWidth=0.8;
+  ctx.beginPath(); ctx.arc(cx,cy,r-5,0,Math.PI*2); ctx.stroke();
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6-Math.PI/2, isMain=i%3===0;
+    const r1=isMain?r-7:r-6, r2=isMain?r-2:r-4;
+    ctx.strokeStyle=isMain?'rgba(168,85,247,1)':'rgba(124,58,237,0.5)';
+    ctx.lineWidth=isMain?1.5:0.8; ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);
+    ctx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);
+    ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(168,85,247,0.6)'; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(cx,cy,r-9,-Math.PI/2,Math.PI,false); ctx.stroke();
+  const ha=-Math.PI/2+Math.PI/3.5;
+  ctx.strokeStyle='#a855f7'; ctx.lineWidth=2.5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(ha)*20,cy+Math.sin(ha)*20); ctx.stroke();
+  const ma=-Math.PI/2+Math.PI/6;
+  ctx.strokeStyle='#c084fc'; ctx.lineWidth=1.8;
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(ma)*28,cy+Math.sin(ma)*28); ctx.stroke();
+  const sa=-Math.PI/2+Math.PI*0.8;
+  ctx.strokeStyle='rgba(255,180,80,0.9)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(sa)*31,cy+Math.sin(sa)*31); ctx.stroke();
+  ctx.fillStyle='#7c3aed'; ctx.beginPath(); ctx.arc(cx,cy,4,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#c084fc'; ctx.beginPath(); ctx.arc(cx,cy,2,0,Math.PI*2); ctx.fill();
+})();
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .process-card, .why-item, .metric-card, .pourqui-card, .offre-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
