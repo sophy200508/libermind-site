@@ -1,0 +1,5 @@
+# libermind.fr — tous les robots sont autorisés, y compris ceux des moteurs d'IA.
+User-agent: *
+Allow: /
+
+Sitemap: https://libermind.fr/sitemap.xml

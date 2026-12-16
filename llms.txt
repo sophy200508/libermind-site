@@ -1,0 +1,21 @@
+# Liber'Mind
+
+> Agence française fondée par Sophie Rulleau (Chaumes-en-Retz, Loire-Atlantique). Trois expertises : automatisation IA pour TPE, PME et artisans ; SEO et GEO (visibilité dans Google et dans les réponses des IA) pour les écoles privées et organismes de formation ; baromètres de visibilité IA publiés avec leur méthode.
+
+Liber'Mind ne garantit aucune position dans les réponses des IA. Les baromètres indiquent pour chaque donnée si elle est collectée (avec dates), estimée ou de démonstration.
+
+## Expertises
+
+- [Automatisation IA](https://libermind.fr/automatisation-ia) : relances clients, administratif, assistant IA, construits avec Make.com
+- [Artisans](https://libermind.fr/artisans) : relance de devis, appels manqués, prise de rendez-vous
+- [SEO & GEO](https://libermind.fr/seo-geo) : diagnostic gratuit, audit, accompagnement mensuel
+
+## Baromètres
+
+- [Méthode des baromètres](https://libermind.fr/barometres/) : questions, moteurs, notation, limites
+- [Écoles de commerce, 1re édition](https://libermind.fr/barometres/ecoles-de-commerce) : 30 questions, 4 IA, 31 écoles
+
+## Offres et contact
+
+- [Offres et tarifs](https://libermind.fr/offres) : prix fixes, TVA non applicable (art. 293 B du CGI)
+- [Contact](https://libermind.fr/contact) : contact@libermind.fr, 06 52 30 67 27

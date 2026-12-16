@@ -7,6 +7,67 @@
 <meta name="description" content="Pour les artisans, partout en France : vos devis sans réponse sont relancés automatiquement jusqu'à la signature. Récupérez les chantiers que vous laissez filer, sans rien faire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="canonical" href="https://libermind.fr/artisans">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://libermind.fr/#organisation",
+ "name": "Liber'Mind",
+ "url": "https://libermind.fr/",
+ "email": "contact@libermind.fr",
+ "telephone": "+33 6 52 30 67 27",
+ "founder": {
+  "@type": "Person",
+  "name": "Sophie Rulleau"
+ },
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "55 rue du Breil",
+  "postalCode": "44680",
+  "addressLocality": "Chaumes-en-Retz",
+  "addressRegion": "Pays de la Loire",
+  "addressCountry": "FR"
+ },
+ "areaServed": {
+  "@type": "Country",
+  "name": "France"
+ },
+ "knowsAbout": [
+  "Automatisation IA",
+  "SEO",
+  "GEO (Generative Engine Optimization)",
+  "Baromètres de visibilité IA"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Accueil",
+   "item": "https://libermind.fr/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Automatisation IA",
+   "item": "https://libermind.fr/automatisation-ia"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Artisans",
+   "item": "https://libermind.fr/artisans"
+  }
+ ]
+}
+</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root{
@@ -17,14 +78,6 @@
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--white);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6;overflow-x:hidden;}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;background:rgba(8,6,15,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
-.nav-logo{font-size:22px;font-weight:800;letter-spacing:-0.5px;color:var(--white);text-decoration:none;}
-.nav-logo span{color:var(--purple);}
-.nav-links{display:flex;gap:36px;list-style:none;}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s;}
-.nav-links a:hover{color:var(--white);}
-.nav-cta{background:var(--purple-dark);color:var(--white);padding:10px 22px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;transition:background .2s;}
-.nav-cta:hover{background:var(--purple);}
 
 section{padding:110px 60px;}
 .container{max-width:1100px;margin:0 auto;}
@@ -89,14 +142,8 @@ section{padding:110px 60px;}
 .contact-email:hover{background:rgba(168,85,247,0.2);box-shadow:0 0 30px rgba(168,85,247,0.2);}
 .contact-cta{display:block;margin-top:28px;}
 
-footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 60px;text-align:center;}
-.footer-logo{font-size:18px;font-weight:800;margin-bottom:12px;}
-.footer-logo span{color:var(--purple);}
-.footer-legal{font-size:12px;color:var(--muted);line-height:1.8;margin-top:14px;}
-.footer-legal a{color:var(--muted);text-decoration:none;}
 
 @media(max-width:900px){
-  nav{padding:16px 22px;} .nav-links{display:none;}
   section{padding:72px 22px;}
   .pain-grid,.steps,.pq-grid,.metrics{grid-template-columns:1fr;}
   .contact-inner{padding:48px 26px;}
@@ -105,16 +152,21 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 60p
 </head>
 <body>
 
-<nav>
-  <a class='nav-logo' href='/'>Liber'<span>Mind</span></a>
-  <ul class="nav-links">
-    <li><a href='/'>Accueil</a></li>
-    <li><a href="#process">Comment ça marche</a></li>
-    <li><a href='/#offre'>Tarifs</a></li>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<nav class="site-nav" aria-label="Menu principal">
+  <a class="nav-logo" href="/" aria-label="Liber'Mind, accueil">Liber'<span>Mind</span></a>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="/automatisation-ia">Automatisation IA</a></li>
+    <li><a href="/seo-geo">SEO &amp; GEO</a></li>
+    <li><a href="/barometres/">Baromètres</a></li>
+    <li><a href="/offres">Offres</a></li>
+    <li><a href="/contact">Contact</a></li>
   </ul>
-  <a class="nav-cta" href="mailto:contact@libermind.fr">Appel découverte →</a>
+  <a class="nav-cta" href="/contact#rdv">Appel découverte →</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
 </nav>
 
+<main id="main">
 <section id="hero">
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
@@ -123,7 +175,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 60p
     <h1 class="hero-title">Ne perdez plus jamais<br>un <span class="accent">devis</span>.</h1>
     <p class="hero-sub">Vos devis sans réponse sont relancés <strong style="color:#fff;">automatiquement</strong>, jusqu'à ce que le client réponde. Sans que vous touchiez à rien. Vous récupérez les chantiers que vous laissiez filer — et vos soirées.</p>
     <div class="hero-btns">
-      <a href="mailto:contact@libermind.fr" class="btn-primary">Réserver mon appel gratuit</a>
+      <a href="/contact#rdv" class="btn-primary">Réserver mon appel gratuit</a>
       <a href="#process" class="btn-secondary">Voir comment ça marche ↓</a>
     </div>
     <div class="hero-stats">
@@ -212,20 +264,49 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 60p
       <p>Un appel de 30 minutes, gratuit et sans engagement. On regarde ensemble combien de devis vous laissez filer — et comment les récupérer automatiquement.</p>
       <a href="mailto:contact@libermind.fr" class="contact-email">✉ contact@libermind.fr</a>
       <br>
-      <a href="mailto:contact@libermind.fr" class="btn-primary contact-cta" style="display:inline-block;">Réserver mon appel gratuit →</a>
+      <a href="/contact#rdv" class="btn-primary contact-cta" style="display:inline-block;">Réserver mon appel gratuit →</a>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="footer-logo">Liber'<span>Mind</span></div>
-  <div style="color:var(--muted);font-size:14px;">Vous faites votre métier, l'IA s'occupe du reste.</div>
-  <div class="footer-legal">
-    <strong style="color:var(--white);">Liber'Mind — Sophie Rulleau</strong><br>
-    55 rue du Breil, 44680 Chaumes-en-Retz · SIRET 482 902 657 00030 · TVA non applicable (art. 293 B du CGI)<br>
-    <a href="mailto:contact@libermind.fr">contact@libermind.fr</a> — 06 52 30 67 27 · <a href='/mentions-legales'>Mentions légales</a>
+</main>
+
+<footer class="site-footer">
+  <div class="f-grid">
+    <div>
+      <a class="f-logo" href="/">Liber'<span>Mind</span></a>
+      <p>Automatisation IA, SEO &amp; GEO, baromètres de visibilité IA. Agence basée à Chaumes-en-Retz (Loire-Atlantique), interventions à distance.</p>
+    </div>
+    <div>
+      <h2 class="f-title">Expertises</h2>
+      <ul>
+        <li><a href="/automatisation-ia">Automatisation IA</a></li>
+        <li><a href="/artisans">Artisans</a></li>
+        <li><a href="/seo-geo">SEO &amp; GEO</a></li>
+        <li><a href="/barometres/">Baromètres</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="f-title">Ressources</h2>
+      <ul>
+        <li><a href="/barometres/#methode">Méthodologie des baromètres</a></li>
+        <li><a href="/offres">Offres</a></li>
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="f-title">Contact</h2>
+      <ul>
+        <li><a href="mailto:contact@libermind.fr">contact@libermind.fr</a></li>
+        <li><a href="tel:+33652306727">06 52 30 67 27</a></li>
+        <li>55 rue du Breil, 44680 Chaumes-en-Retz</li>
+      </ul>
+    </div>
   </div>
+  <p class="f-bottom">© 2026 Liber'Mind — Sophie Rulleau · SIRET 482 902 657 00030 · TVA non applicable, art. 293 B du CGI.</p>
 </footer>
+
+<script src="/assets/site.js" defer></script>
 
 </body>
 </html>
